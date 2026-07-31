@@ -289,178 +289,121 @@
 </header>
 
 <main>
-  <div class="catalog" id="catalogo">
-    <!-- Os cards de filme são renderizados dinamicamente pelo script no final do arquivo -->
+  <div class="catalog">
+
+    <!-- FILME 1 -->
+    <article class="ticket">
+      <div class="rank-col">
+        <span class="rank-num">01</span>
+        <span class="rank-label">Bilheteria</span>
+      </div>
+      <div class="body-col">
+        <h2 class="film-title">Vingadores: Ultimato</h2>
+        <div class="film-meta">
+          <span>Duração: <b>3h 01min</b></span>
+          <span>Direção: Irmãos Russo</span>
+          <span>Ano: 2019</span>
+        </div>
+        <p class="synopsis">
+          Depois do estalo de Thanos, os heróis remanescentes se reúnem para uma última missão
+          e tentam reverter a devastação que atingiu o universo. O desfecho da saga do Infinito.
+        </p>
+        <div class="tags">
+          <span class="tag">Ação</span>
+          <span class="tag">Ficção Científica</span>
+          <span class="tag rating">12 anos</span>
+        </div>
+        <div class="gross">Bilheteria mundial: US$ 2,798 bilhões</div>
+      </div>
+      <div class="times-col">
+        <div class="times-head">Sessões de hoje</div>
+        <div class="times-grid">
+          <span class="time-chip">14:00</span>
+          <span class="time-chip">17:30</span>
+          <span class="time-chip">21:00</span>
+        </div>
+        <div class="price">Sala 3 &middot; Legendado <b>R$ 32,00</b></div>
+      </div>
+    </article>
+
+    <!-- FILME 2 -->
+    <article class="ticket">
+      <div class="rank-col">
+        <span class="rank-num">02</span>
+        <span class="rank-label">Bilheteria</span>
+      </div>
+      <div class="body-col">
+        <h2 class="film-title">O Rei Leão</h2>
+        <div class="film-meta">
+          <span>Duração: <b>1h 58min</b></span>
+          <span>Direção: Jon Favreau</span>
+          <span>Ano: 2019</span>
+        </div>
+        <p class="synopsis">
+          Simba precisa superar a perda do pai e reivindicar seu lugar como rei das Terras
+          do Orgulho nesta releitura com animação hiper-realista do clássico da Disney.
+        </p>
+        <div class="tags">
+          <span class="tag">Animação</span>
+          <span class="tag">Aventura</span>
+          <span class="tag rating">Livre</span>
+        </div>
+        <div class="gross">Bilheteria mundial: US$ 1,663 bilhão</div>
+      </div>
+      <div class="times-col">
+        <div class="times-head">Sessões de hoje</div>
+        <div class="times-grid">
+          <span class="time-chip">13:00</span>
+          <span class="time-chip">15:30</span>
+          <span class="time-chip">18:00</span>
+          <span class="time-chip">20:30</span>
+        </div>
+        <div class="price">Sala 1 &middot; Dublado <b>R$ 28,00</b></div>
+      </div>
+    </article>
+
+    <!-- FILME 3 -->
+    <article class="ticket">
+      <div class="rank-col">
+        <span class="rank-num">03</span>
+        <span class="rank-label">Bilheteria</span>
+      </div>
+      <div class="body-col">
+        <h2 class="film-title">Frozen II</h2>
+        <div class="film-meta">
+          <span>Duração: <b>1h 43min</b></span>
+          <span>Direção: Chris Buck, Jennifer Lee</span>
+          <span>Ano: 2019</span>
+        </div>
+        <p class="synopsis">
+          Elsa ouve um chamado misterioso vindo de uma floresta encantada e parte com Anna,
+          Kristoff e Olaf em busca da origem de seus poderes e do passado de Arendelle.
+        </p>
+        <div class="tags">
+          <span class="tag">Animação</span>
+          <span class="tag">Musical</span>
+          <span class="tag rating">Livre</span>
+        </div>
+        <div class="gross">Bilheteria mundial: US$ 1,453 bilhão</div>
+      </div>
+      <div class="times-col">
+        <div class="times-head">Sessões de hoje</div>
+        <div class="times-grid">
+          <span class="time-chip">12:30</span>
+          <span class="time-chip">14:30</span>
+          <span class="time-chip">16:30</span>
+          <span class="time-chip">19:00</span>
+        </div>
+        <div class="price">Sala 2 &middot; Dublado <b>R$ 28,00</b></div>
+      </div>
+    </article>
+
   </div>
 </main>
 
 <footer>
   Catálogo gerado para fins de apresentação &middot; Cinema Marquise &copy; 2019
 </footer>
-
-<script>
-/**
- * ============================================================
- *  CatalogoFilmes.js
- *  Estrutura escrita no estilo Java (classes, getters, main())
- *  para quem está mais acostumado com essa sintaxe.
- *  Executa como JavaScript no navegador — HTML/CSS/JS é o que
- *  o GitHub Pages consegue publicar como site estático.
- * ============================================================
- */
-
-/**
- * Classe Filme
- * Representa um filme do catálogo, com seus atributos
- * e métodos de acesso (getters), como em uma classe Java.
- */
-class Filme {
-    constructor(ranking, titulo, duracao, direcao, ano, sinopse, generos, classificacao, bilheteria, sessoes, sala, formato, preco) {
-        this.ranking = ranking;
-        this.titulo = titulo;
-        this.duracao = duracao;
-        this.direcao = direcao;
-        this.ano = ano;
-        this.sinopse = sinopse;
-        this.generos = generos;
-        this.classificacao = classificacao;
-        this.bilheteria = bilheteria;
-        this.sessoes = sessoes;
-        this.sala = sala;
-        this.formato = formato;
-        this.preco = preco;
-    }
-
-    // ---- Getters (equivalente aos getX() de uma classe Java) ----
-    getRanking()        { return this.ranking; }
-    getTitulo()         { return this.titulo; }
-    getDuracao()        { return this.duracao; }
-    getDirecao()        { return this.direcao; }
-    getAno()            { return this.ano; }
-    getSinopse()        { return this.sinopse; }
-    getGeneros()        { return this.generos; }
-    getClassificacao()  { return this.classificacao; }
-    getBilheteria()     { return this.bilheteria; }
-    getSessoes()        { return this.sessoes; }
-    getSala()           { return this.sala; }
-    getFormato()        { return this.formato; }
-    getPreco()          { return this.preco; }
-}
-
-/**
- * Classe CatalogoBilheteria
- * Responsável por armazenar a lista de filmes e
- * renderizar o HTML correspondente na página.
- */
-class CatalogoBilheteria {
-    constructor(elementoContainer) {
-        this.filmes = [];           // equivalente a uma List<Filme>
-        this.container = elementoContainer;
-    }
-
-    adicionarFilme(filme) {
-        this.filmes.push(filme);
-    }
-
-    // Monta a lista de tags de gênero + classificação
-    montarTags(filme) {
-        let html = "";
-        for (const genero of filme.getGeneros()) {
-            html += <span class="tag">${genero}</span>;
-        }
-        html += <span class="tag rating">${filme.getClassificacao()}</span>;
-        return html;
-    }
-
-    // Monta os horários (chips) de sessão
-    montarSessoes(filme) {
-        let html = "";
-        for (const horario of filme.getSessoes()) {
-            html += <span class="time-chip">${horario}</span>;
-        }
-        return html;
-    }
-
-    // Constrói o bloco HTML (ticket) de um único filme
-    construirTicketHtml(filme) {
-        const rankingFormatado = String(filme.getRanking()).padStart(2, "0");
-        return `
-            <article class="ticket">
-              <div class="rank-col">
-                <span class="rank-num">${rankingFormatado}</span>
-                <span class="rank-label">Bilheteria</span>
-              </div>
-              <div class="body-col">
-                <h2 class="film-title">${filme.getTitulo()}</h2>
-                <div class="film-meta">
-                  <span>Duração: <b>${filme.getDuracao()}</b></span>
-                  <span>Direção: ${filme.getDirecao()}</span>
-                  <span>Ano: ${filme.getAno()}</span>
-                </div>
-                <p class="synopsis">${filme.getSinopse()}</p>
-                <div class="tags">${this.montarTags(filme)}</div>
-                <div class="gross">Bilheteria mundial: ${filme.getBilheteria()}</div>
-              </div>
-              <div class="times-col">
-                <div class="times-head">Sessões de hoje</div>
-                <div class="times-grid">${this.montarSessoes(filme)}</div>
-                <div class="price">Sala ${filme.getSala()} &middot; ${filme.getFormato()} <b>${filme.getPreco()}</b></div>
-              </div>
-            </article>`;
-    }
-
-    // Renderiza todo o catálogo dentro do container
-    renderizar() {
-        let htmlFinal = "";
-        for (const filme of this.filmes) {
-            htmlFinal += this.construirTicketHtml(filme);
-        }
-        this.container.innerHTML = htmlFinal;
-    }
-}
-
-/**
- * Método principal (equivalente ao public static void main(String[] args))
- * Ponto de entrada do programa: cria os objetos Filme,
- * adiciona ao catálogo e chama a renderização.
- */
-function main() {
-    const container = document.getElementById("catalogo");
-    const catalogo = new CatalogoBilheteria(container);
-
-    const filme1 = new Filme(
-        1, "Vingadores: Ultimato", "3h 01min", "Irmãos Russo", 2019,
-        "Depois do estalo de Thanos, os heróis remanescentes se reúnem para uma última missão " +
-        "e tentam reverter a devastação que atingiu o universo. O desfecho da saga do Infinito.",
-        ["Ação", "Ficção Científica"], "12 anos", "US$ 2,798 bilhões",
-        ["14:00", "17:30", "21:00"], 3, "Legendado", "R$ 32,00"
-    );
-
-    const filme2 = new Filme(
-        2, "O Rei Leão", "1h 58min", "Jon Favreau", 2019,
-        "Simba precisa superar a perda do pai e reivindicar seu lugar como rei das Terras " +
-        "do Orgulho nesta releitura com animação hiper-realista do clássico da Disney.",
-        ["Animação", "Aventura"], "Livre", "US$ 1,663 bilhão",
-        ["13:00", "15:30", "18:00", "20:30"], 1, "Dublado", "R$ 28,00"
-    );
-
-    const filme3 = new Filme(
-        3, "Frozen II", "1h 43min", "Chris Buck, Jennifer Lee", 2019,
-        "Elsa ouve um chamado misterioso vindo de uma floresta encantada e parte com Anna, " +
-        "Kristoff e Olaf em busca da origem de seus poderes e do passado de Arendelle.",
-        ["Animação", "Musical"], "Livre", "US$ 1,453 bilhão",
-        ["12:30", "14:30", "16:30", "19:00"], 2, "Dublado", "R$ 28,00"
-    );
-
-    catalogo.adicionarFilme(filme1);
-    catalogo.adicionarFilme(filme2);
-    catalogo.adicionarFilme(filme3);
-    catalogo.renderizar();
-}
-
-// Chamada do "main" ao carregar a página
-main();
-</script>
 
 </body>
 </html>
