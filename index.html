@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catálogo de Bilheteria &mdash; Sessão 2019</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black: #0a0908;
+    --black-2: #141212;
+    --red: #b3122a;
+    --red-deep: #6e0d1c;
+    --cream: #f2e6c9;
+    --cream-dim: #cabb98;
+    --line: rgba(242,230,201,0.18);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0; padding:0;
+    background: var(--black);
+    color: var(--cream);
+    font-family:'Libre Franklin', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- Marquee bulbs background ---------- */
+  .marquee-strip{
+    height: 10px;
+    width: 100%;
+    background:
+      repeating-linear-gradient(90deg,
+        var(--red) 0 8px,
+        transparent 8px 26px);
+    opacity:.9;
+  }
+  .bulbs{
+    display:flex; justify-content:space-around;
+    padding: 6px 0;
+    background: var(--black-2);
+  }
+  .bulb{
+    width:7px; height:7px; border-radius:50%;
+    background: var(--red);
+    box-shadow: 0 0 6px 2px rgba(179,18,42,0.9);
+    animation: flicker 2.4s infinite ease-in-out;
+  }
+  .bulb:nth-child(odd){ animation-delay: 1.2s; }
+  @keyframes flicker{
+    0%,100%{ opacity:1; }
+    50%{ opacity:.25; }
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    text-align:center;
+    padding: 56px 20px 40px;
+    position: relative;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'Special Elite', monospace;
+    letter-spacing: .35em;
+    text-transform: uppercase;
+    font-size: .72rem;
+    color: var(--cream-dim);
+    margin-bottom: 14px;
+  }
+  h1{
+    font-family:'Bebas Neue', sans-serif;
+    font-size: clamp(2.6rem, 8vw, 5.4rem);
+    line-height: .95;
+    margin: 0;
+    letter-spacing: .02em;
+    color: var(--cream);
+    text-shadow: 0 0 24px rgba(179,18,42,0.35);
+  }
+  h1 span{ color: var(--red); }
+  .subhead{
+    margin-top: 16px;
+    font-size: .95rem;
+    color: var(--cream-dim);
+    font-style: italic;
+  }
+  .top-tag{
+    display:inline-block;
+    margin-top: 22px;
+    font-family:'Special Elite', monospace;
+    font-size: .78rem;
+    border: 1px solid var(--red);
+    color: var(--red);
+    padding: 6px 16px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Layout ---------- */
+  main{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px 90px;
+  }
+
+  .catalog{
+    display:flex;
+    flex-direction:column;
+    gap: 54px;
+  }
+
+  /* ---------- Ticket card ---------- */
+  .ticket{
+    display:grid;
+    grid-template-columns: 108px 1fr 220px;
+    background: var(--black-2);
+    border: 1px solid var(--line);
+    position: relative;
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.8);
+  }
+  @media (max-width: 760px){
+    .ticket{ grid-template-columns: 1fr; }
+  }
+
+  .rank-col{
+    background: linear-gradient(180deg, var(--red-deep), var(--black));
+    display:flex; align-items:center; justify-content:center;
+    border-right: 1px dashed var(--line);
+    position: relative;
+  }
+  .rank-num{
+    font-family:'Bebas Neue', sans-serif;
+    font-size: 4.4rem;
+    color: var(--cream);
+    line-height:1;
+  }
+  .rank-label{
+    position:absolute;
+    bottom: 14px;
+    font-family:'Special Elite', monospace;
+    font-size: .6rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color: var(--cream-dim);
+  }
+  /* perforation dots */
+  .rank-col::before, .rank-col::after{
+    content:"";
+    position:absolute;
+    left:-6px;
+    width:12px; height:12px;
+    border-radius:50%;
+    background: var(--black);
+    border: 1px solid var(--line);
+  }
+  .rank-col::before{ top:-6px; }
+  .rank-col::after{ bottom:-6px; }
+
+  .body-col{
+    padding: 28px 30px;
+    border-right: 1px dashed var(--line);
+  }
+  @media (max-width: 760px){
+    .body-col{ border-right:none; border-bottom:1px dashed var(--line); }
+  }
+
+  .film-title{
+    font-family:'Bebas Neue', sans-serif;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    letter-spacing: .01em;
+    color: var(--cream);
+    margin: 0 0 4px;
+  }
+  .film-meta{
+    display:flex; flex-wrap:wrap; gap: 10px 18px;
+    font-size: .78rem;
+    color: var(--cream-dim);
+    margin-bottom: 16px;
+    font-family:'Special Elite', monospace;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .film-meta b{ color: var(--red); }
+
+  .synopsis{
+    font-size: .92rem;
+    line-height: 1.6;
+    color: var(--cream);
+    opacity:.9;
+    margin-bottom: 18px;
+  }
+
+  .tags{
+    display:flex; gap:8px; flex-wrap:wrap;
+  }
+  .tag{
+    font-size: .68rem;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    padding: 4px 10px;
+    border:1px solid var(--red);
+    color: var(--cream);
+    font-family:'Special Elite', monospace;
+  }
+  .tag.rating{ border-color: var(--cream-dim); color: var(--cream-dim); }
+
+  .times-col{
+    padding: 28px 24px;
+    display:flex; flex-direction:column; gap: 14px;
+  }
+  .times-head{
+    font-family:'Special Elite', monospace;
+    font-size: .68rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color: var(--cream-dim);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+  .times-grid{
+    display:flex; flex-wrap:wrap; gap:8px;
+  }
+  .time-chip{
+    border: 1px solid var(--line);
+    background: var(--black);
+    color: var(--cream);
+    font-family:'Bebas Neue', sans-serif;
+    font-size: 1.05rem;
+    letter-spacing: .04em;
+    padding: 6px 12px;
+    cursor: default;
+    transition: border-color .18s, color .18s;
+  }
+  .time-chip:hover, .time-chip:focus-visible{
+    border-color: var(--red);
+    color: var(--red);
+    outline: none;
+  }
+  .price{
+    margin-top: auto;
+    font-family:'Special Elite', monospace;
+    font-size: .78rem;
+    color: var(--cream-dim);
+    display:flex; justify-content:space-between;
+    border-top: 1px dashed var(--line);
+    padding-top: 12px;
+  }
+  .price b{ color: var(--red); font-size: .95rem; }
+
+  /* box office strip */
+  .gross{
+    font-family:'Bebas Neue', sans-serif;
+    font-size: .95rem;
+    color: var(--red);
+    letter-spacing: .04em;
+    margin-top: 4px;
+  }
+
+  footer{
+    text-align:center;
+    padding: 30px 20px 50px;
+    font-family:'Special Elite', monospace;
+    font-size: .68rem;
+    color: var(--cream-dim);
+    letter-spacing:.1em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee-strip"></div>
+<div class="bulbs">
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+</div>
+
+<header>
+  <div class="eyebrow">Cinema Marquise &middot; Sessão especial</div>
+  <h1>TOP DE <span>BILHETERIA</span><br>2019</h1>
+  <p class="subhead">Os três filmes que mais lotaram as salas do ano</p>
+  <div class="top-tag">Em cartaz nesta sessão</div>
+</header>
+
+<main>
+  <div class="catalog">
+
+    <!-- FILME 1 -->
+    <article class="ticket">
+      <div class="rank-col">
+        <span class="rank-num">01</span>
+        <span class="rank-label">Bilheteria</span>
+      </div>
+      <div class="body-col">
+        <h2 class="film-title">Vingadores: Ultimato</h2>
+        <div class="film-meta">
+          <span>Duração: <b>3h 01min</b></span>
+          <span>Direção: Irmãos Russo</span>
+          <span>Ano: 2019</span>
+        </div>
+        <p class="synopsis">
+          Depois do estalo de Thanos, os heróis remanescentes se reúnem para uma última missão
+          e tentam reverter a devastação que atingiu o universo. O desfecho da saga do Infinito.
+        </p>
+        <div class="tags">
+          <span class="tag">Ação</span>
+          <span class="tag">Ficção Científica</span>
+          <span class="tag rating">12 anos</span>
+        </div>
+        <div class="gross">Bilheteria mundial: US$ 2,798 bilhões</div>
+      </div>
+      <div class="times-col">
+        <div class="times-head">Sessões de hoje</div>
+        <div class="times-grid">
+          <span class="time-chip">14:00</span>
+          <span class="time-chip">17:30</span>
+          <span class="time-chip">21:00</span>
+        </div>
+        <div class="price">Sala 3 &middot; Legendado <b>R$ 32,00</b></div>
+      </div>
+    </article>
+
+    <!-- FILME 2 -->
+    <article class="ticket">
+      <div class="rank-col">
+        <span class="rank-num">02</span>
+        <span class="rank-label">Bilheteria</span>
+      </div>
+      <div class="body-col">
+        <h2 class="film-title">O Rei Leão</h2>
+        <div class="film-meta">
+          <span>Duração: <b>1h 58min</b></span>
+          <span>Direção: Jon Favreau</span>
+          <span>Ano: 2019</span>
+        </div>
+        <p class="synopsis">
+          Simba precisa superar a perda do pai e reivindicar seu lugar como rei das Terras
+          do Orgulho nesta releitura com animação hiper-realista do clássico da Disney.
+        </p>
+        <div class="tags">
+          <span class="tag">Animação</span>
+          <span class="tag">Aventura</span>
+          <span class="tag rating">Livre</span>
+        </div>
+        <div class="gross">Bilheteria mundial: US$ 1,663 bilhão</div>
+      </div>
+      <div class="times-col">
+        <div class="times-head">Sessões de hoje</div>
+        <div class="times-grid">
+          <span class="time-chip">13:00</span>
+          <span class="time-chip">15:30</span>
+          <span class="time-chip">18:00</span>
+          <span class="time-chip">20:30</span>
+        </div>
+        <div class="price">Sala 1 &middot; Dublado <b>R$ 28,00</b></div>
+      </div>
+    </article>
+
+    <!-- FILME 3 -->
+    <article class="ticket">
+      <div class="rank-col">
+        <span class="rank-num">03</span>
+        <span class="rank-label">Bilheteria</span>
+      </div>
+      <div class="body-col">
+        <h2 class="film-title">Frozen II</h2>
+        <div class="film-meta">
+          <span>Duração: <b>1h 43min</b></span>
+          <span>Direção: Chris Buck, Jennifer Lee</span>
+          <span>Ano: 2019</span>
+        </div>
+        <p class="synopsis">
+          Elsa ouve um chamado misterioso vindo de uma floresta encantada e parte com Anna,
+          Kristoff e Olaf em busca da origem de seus poderes e do passado de Arendelle.
+        </p>
+        <div class="tags">
+          <span class="tag">Animação</span>
+          <span class="tag">Musical</span>
+          <span class="tag rating">Livre</span>
+        </div>
+        <div class="gross">Bilheteria mundial: US$ 1,453 bilhão</div>
+      </div>
+      <div class="times-col">
+        <div class="times-head">Sessões de hoje</div>
+        <div class="times-grid">
+          <span class="time-chip">12:30</span>
+          <span class="time-chip">14:30</span>
+          <span class="time-chip">16:30</span>
+          <span class="time-chip">19:00</span>
+        </div>
+        <div class="price">Sala 2 &middot; Dublado <b>R$ 28,00</b></div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  Catálogo gerado para fins de apresentação &middot; Cinema Marquise &copy; 2019
+</footer>
+
+</body>
+</html>
