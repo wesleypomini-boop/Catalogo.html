@@ -1,409 +1,336 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catálogo de Bilheteria &mdash; Sessão 2019</title>
+<title>Bilheteria 2019 — Catálogo de Filmes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --black: #0a0908;
-    --black-2: #141212;
-    --red: #b3122a;
-    --red-deep: #6e0d1c;
-    --cream: #f2e6c9;
-    --cream-dim: #cabb98;
-    --line: rgba(242,230,201,0.18);
+  :root {
+    --bg-deep: #060a13;
+    --bg-panel: #0d1526;
+    --bg-panel-2: #101b30;
+    --blue: #2f6fed;
+    --blue-bright: #5ec8ff;
+    --text-main: #eef3fb;
+    --text-dim: #7c8aa8;
+    --stub-line: #1c2b45;
   }
 
-  *{ box-sizing: border-box; }
+  * { box-sizing: border-box; }
 
-  html,body{
-    margin:0; padding:0;
-    background: var(--black);
-    color: var(--cream);
-    font-family:'Libre Franklin', sans-serif;
+  body {
+    margin: 0;
+    background: var(--bg-deep);
+    color: var(--text-main);
+    font-family: 'IBM Plex Sans', sans-serif;
     -webkit-font-smoothing: antialiased;
   }
 
-  @media (prefers-reduced-motion: reduce){
-    *{ animation: none !important; transition: none !important; }
+  /* ---- Marquee light strip (elemento de assinatura) ---- */
+  .marquee-strip {
+    display: flex;
+    justify-content: space-evenly;
+    padding: 10px 0;
+    background: #030509;
+    border-bottom: 1px solid var(--stub-line);
+  }
+  .bulb {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--blue);
+    box-shadow: 0 0 6px var(--blue);
+    animation: blink 2.6s infinite ease-in-out;
+  }
+  .bulb:nth-child(odd) { animation-delay: 0.4s; }
+  .bulb:nth-child(3n) { animation-delay: 0.9s; }
+  @keyframes blink {
+    0%, 100% { opacity: 0.25; box-shadow: 0 0 2px var(--blue); }
+    50% { opacity: 1; background: var(--blue-bright); box-shadow: 0 0 10px var(--blue-bright); }
   }
 
-  /* ---------- Marquee bulbs background ---------- */
-  .marquee-strip{
-    height: 10px;
-    width: 100%;
-    background:
-      repeating-linear-gradient(90deg,
-        var(--red) 0 8px,
-        transparent 8px 26px);
-    opacity:.9;
+  header {
+    text-align: center;
+    padding: 48px 20px 32px;
   }
-  .bulbs{
-    display:flex; justify-content:space-around;
-    padding: 6px 0;
-    background: var(--black-2);
-  }
-  .bulb{
-    width:7px; height:7px; border-radius:50%;
-    background: var(--red);
-    box-shadow: 0 0 6px 2px rgba(179,18,42,0.9);
-    animation: flicker 2.4s infinite ease-in-out;
-  }
-  .bulb:nth-child(odd){ animation-delay: 1.2s; }
-  @keyframes flicker{
-    0%,100%{ opacity:1; }
-    50%{ opacity:.25; }
-  }
-
-  /* ---------- Header ---------- */
-  header{
-    text-align:center;
-    padding: 56px 20px 40px;
-    position: relative;
-    border-bottom: 1px solid var(--line);
-  }
-  .eyebrow{
-    font-family:'Special Elite', monospace;
-    letter-spacing: .35em;
-    text-transform: uppercase;
-    font-size: .72rem;
-    color: var(--cream-dim);
-    margin-bottom: 14px;
-  }
-  h1{
-    font-family:'Bebas Neue', sans-serif;
-    font-size: clamp(2.6rem, 8vw, 5.4rem);
-    line-height: .95;
-    margin: 0;
-    letter-spacing: .02em;
-    color: var(--cream);
-    text-shadow: 0 0 24px rgba(179,18,42,0.35);
-  }
-  h1 span{ color: var(--red); }
-  .subhead{
-    margin-top: 16px;
-    font-size: .95rem;
-    color: var(--cream-dim);
-    font-style: italic;
-  }
-  .top-tag{
-    display:inline-block;
-    margin-top: 22px;
-    font-family:'Special Elite', monospace;
-    font-size: .78rem;
-    border: 1px solid var(--red);
-    color: var(--red);
-    padding: 6px 16px;
-    letter-spacing: .12em;
+  header .eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 4px;
+    font-size: 12px;
+    color: var(--blue-bright);
     text-transform: uppercase;
   }
+  header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(42px, 8vw, 84px);
+    letter-spacing: 3px;
+    margin: 6px 0 4px;
+    color: var(--text-main);
+    text-shadow: 0 0 24px rgba(94, 200, 255, 0.25);
+  }
+  header p {
+    color: var(--text-dim);
+    font-size: 15px;
+    max-width: 520px;
+    margin: 0 auto;
+  }
 
-  /* ---------- Layout ---------- */
-  main{
+  main {
     max-width: 1100px;
     margin: 0 auto;
-    padding: 60px 20px 90px;
+    padding: 8px 20px 80px;
   }
 
-  .catalog{
-    display:flex;
-    flex-direction:column;
-    gap: 54px;
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 22px;
   }
 
-  /* ---------- Ticket card ---------- */
-  .ticket{
-    display:grid;
-    grid-template-columns: 108px 1fr 220px;
-    background: var(--black-2);
-    border: 1px solid var(--line);
-    position: relative;
-    box-shadow: 0 30px 60px -30px rgba(0,0,0,0.8);
+  /* ---- Ticket-stub card ---- */
+  .ticket {
+    display: grid;
+    grid-template-columns: 90px 1px 1fr;
+    background: var(--bg-panel);
+    border: 1px solid var(--stub-line);
+    border-radius: 10px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
-  @media (max-width: 760px){
-    .ticket{ grid-template-columns: 1fr; }
-  }
-
-  .rank-col{
-    background: linear-gradient(180deg, var(--red-deep), var(--black));
-    display:flex; align-items:center; justify-content:center;
-    border-right: 1px dashed var(--line);
-    position: relative;
-  }
-  .rank-num{
-    font-family:'Bebas Neue', sans-serif;
-    font-size: 4.4rem;
-    color: var(--cream);
-    line-height:1;
-  }
-  .rank-label{
-    position:absolute;
-    bottom: 14px;
-    font-family:'Special Elite', monospace;
-    font-size: .6rem;
-    letter-spacing:.2em;
-    text-transform:uppercase;
-    color: var(--cream-dim);
-  }
-  /* perforation dots */
-  .rank-col::before, .rank-col::after{
-    content:"";
-    position:absolute;
-    left:-6px;
-    width:12px; height:12px;
-    border-radius:50%;
-    background: var(--black);
-    border: 1px solid var(--line);
-  }
-  .rank-col::before{ top:-6px; }
-  .rank-col::after{ bottom:-6px; }
-
-  .body-col{
-    padding: 28px 30px;
-    border-right: 1px dashed var(--line);
-  }
-  @media (max-width: 760px){
-    .body-col{ border-right:none; border-bottom:1px dashed var(--line); }
+  .ticket:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+    box-shadow: 0 10px 30px rgba(47, 111, 237, 0.25);
   }
 
-  .film-title{
-    font-family:'Bebas Neue', sans-serif;
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    letter-spacing: .01em;
-    color: var(--cream);
-    margin: 0 0 4px;
+  .ticket-rank {
+    background: linear-gradient(160deg, var(--bg-panel-2), #060a13);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 4px;
   }
-  .film-meta{
-    display:flex; flex-wrap:wrap; gap: 10px 18px;
-    font-size: .78rem;
-    color: var(--cream-dim);
-    margin-bottom: 16px;
-    font-family:'Special Elite', monospace;
-    text-transform: uppercase;
-    letter-spacing: .05em;
+  .ticket-rank .num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--blue-bright);
   }
-  .film-meta b{ color: var(--red); }
-
-  .synopsis{
-    font-size: .92rem;
-    line-height: 1.6;
-    color: var(--cream);
-    opacity:.9;
-    margin-bottom: 18px;
-  }
-
-  .tags{
-    display:flex; gap:8px; flex-wrap:wrap;
-  }
-  .tag{
-    font-size: .68rem;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    padding: 4px 10px;
-    border:1px solid var(--red);
-    color: var(--cream);
-    font-family:'Special Elite', monospace;
-  }
-  .tag.rating{ border-color: var(--cream-dim); color: var(--cream-dim); }
-
-  .times-col{
-    padding: 28px 24px;
-    display:flex; flex-direction:column; gap: 14px;
-  }
-  .times-head{
-    font-family:'Special Elite', monospace;
-    font-size: .68rem;
-    letter-spacing:.15em;
-    text-transform:uppercase;
-    color: var(--cream-dim);
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 8px;
-  }
-  .times-grid{
-    display:flex; flex-wrap:wrap; gap:8px;
-  }
-  .time-chip{
-    border: 1px solid var(--line);
-    background: var(--black);
-    color: var(--cream);
-    font-family:'Bebas Neue', sans-serif;
-    font-size: 1.05rem;
-    letter-spacing: .04em;
-    padding: 6px 12px;
-    cursor: default;
-    transition: border-color .18s, color .18s;
-  }
-  .time-chip:hover, .time-chip:focus-visible{
-    border-color: var(--red);
-    color: var(--red);
-    outline: none;
-  }
-  .price{
-    margin-top: auto;
-    font-family:'Special Elite', monospace;
-    font-size: .78rem;
-    color: var(--cream-dim);
-    display:flex; justify-content:space-between;
-    border-top: 1px dashed var(--line);
-    padding-top: 12px;
-  }
-  .price b{ color: var(--red); font-size: .95rem; }
-
-  /* box office strip */
-  .gross{
-    font-family:'Bebas Neue', sans-serif;
-    font-size: .95rem;
-    color: var(--red);
-    letter-spacing: .04em;
+  .ticket-rank .label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
     margin-top: 4px;
+    text-transform: uppercase;
   }
 
-  footer{
-    text-align:center;
-    padding: 30px 20px 50px;
-    font-family:'Special Elite', monospace;
-    font-size: .68rem;
-    color: var(--cream-dim);
-    letter-spacing:.1em;
-    text-transform: uppercase;
+  /* linha perfurada estilo canhoto de ingresso */
+  .perforation {
+    position: relative;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--stub-line) 0 6px,
+      transparent 6px 12px
+    );
+  }
+
+  .ticket-body {
+    padding: 16px 18px;
+  }
+  .ticket-body h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin: 0 0 6px;
+    color: var(--text-main);
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-bottom: 10px;
+  }
+  .meta-row span.tag {
+    background: rgba(47, 111, 237, 0.12);
+    border: 1px solid rgba(47, 111, 237, 0.3);
+    padding: 2px 8px;
+    border-radius: 4px;
+    color: var(--blue-bright);
+  }
+  .revenue {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+  .revenue small {
+    display: block;
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 400;
+    font-size: 11px;
+    color: var(--text-dim);
+    margin-top: 2px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 12px;
+    padding: 20px;
+    font-family: 'IBM Plex Mono', monospace;
   }
 </style>
 </head>
 <body>
 
-<div class="marquee-strip"></div>
-<div class="bulbs">
-  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-  <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
-</div>
+  <div class="marquee-strip" id="marqueeStrip"></div>
 
-<header>
-  <div class="eyebrow">Cinema Marquise &middot; Sessão especial</div>
-  <h1>TOP DE <span>BILHETERIA</span><br>2019</h1>
-  <p class="subhead">Os três filmes que mais lotaram as salas do ano</p>
-  <div class="top-tag">Em cartaz nesta sessão</div>
-</header>
+  <header>
+    <div class="eyebrow">Sessão especial</div>
+    <h1>Bilheteria 2019</h1>
+    <p>Os dez maiores campeões de bilheteria mundial do ano, ordenados por receita bruta aproximada.</p>
+  </header>
 
-<main>
-  <div class="catalog">
+  <main>
+    <div class="grid" id="movieGrid"></div>
+  </main>
 
-    <!-- FILME 1 -->
-    <article class="ticket">
-      <div class="rank-col">
-        <span class="rank-num">01</span>
-        <span class="rank-label">Bilheteria</span>
-      </div>
-      <div class="body-col">
-        <h2 class="film-title">Vingadores: Ultimato</h2>
-        <div class="film-meta">
-          <span>Duração: <b>3h 01min</b></span>
-          <span>Direção: Irmãos Russo</span>
-          <span>Ano: 2019</span>
-        </div>
-        <p class="synopsis">
-          Depois do estalo de Thanos, os heróis remanescentes se reúnem para uma última missão
-          e tentam reverter a devastação que atingiu o universo. O desfecho da saga do Infinito.
-        </p>
-        <div class="tags">
-          <span class="tag">Ação</span>
-          <span class="tag">Ficção Científica</span>
-          <span class="tag rating">12 anos</span>
-        </div>
-        <div class="gross">Bilheteria mundial: US$ 2,798 bilhões</div>
-      </div>
-      <div class="times-col">
-        <div class="times-head">Sessões de hoje</div>
-        <div class="times-grid">
-          <span class="time-chip">14:00</span>
-          <span class="time-chip">17:30</span>
-          <span class="time-chip">21:00</span>
-        </div>
-        <div class="price">Sala 3 &middot; Legendado <b>R$ 32,00</b></div>
-      </div>
-    </article>
+  <footer>catálogo estático · compatível com GitHub Pages · dados aproximados de bilheteria mundial 2019</footer>
 
-    <!-- FILME 2 -->
-    <article class="ticket">
-      <div class="rank-col">
-        <span class="rank-num">02</span>
-        <span class="rank-label">Bilheteria</span>
-      </div>
-      <div class="body-col">
-        <h2 class="film-title">O Rei Leão</h2>
-        <div class="film-meta">
-          <span>Duração: <b>1h 58min</b></span>
-          <span>Direção: Jon Favreau</span>
-          <span>Ano: 2019</span>
-        </div>
-        <p class="synopsis">
-          Simba precisa superar a perda do pai e reivindicar seu lugar como rei das Terras
-          do Orgulho nesta releitura com animação hiper-realista do clássico da Disney.
-        </p>
-        <div class="tags">
-          <span class="tag">Animação</span>
-          <span class="tag">Aventura</span>
-          <span class="tag rating">Livre</span>
-        </div>
-        <div class="gross">Bilheteria mundial: US$ 1,663 bilhão</div>
-      </div>
-      <div class="times-col">
-        <div class="times-head">Sessões de hoje</div>
-        <div class="times-grid">
-          <span class="time-chip">13:00</span>
-          <span class="time-chip">15:30</span>
-          <span class="time-chip">18:00</span>
-          <span class="time-chip">20:30</span>
-        </div>
-        <div class="price">Sala 1 &middot; Dublado <b>R$ 28,00</b></div>
-      </div>
-    </article>
+<script>
+  /**
+   * Representa um filme do catálogo de bilheteria.
+   * Estruturado como uma classe com getters, no estilo Java que você já conhece.
+   */
+  class Movie {
+    /**
+     * @param {number} rank - posição no ranking de bilheteria
+     * @param {string} title - título do filme
+     * @param {string} studio - estúdio responsável
+     * @param {string} genre - gênero principal
+     * @param {number} revenueBillions - receita mundial aproximada, em bilhões de dólares
+     */
+    constructor(rank, title, studio, genre, revenueBillions) {
+      this.rank = rank;
+      this.title = title;
+      this.studio = studio;
+      this.genre = genre;
+      this.revenueBillions = revenueBillions;
+    }
 
-    <!-- FILME 3 -->
-    <article class="ticket">
-      <div class="rank-col">
-        <span class="rank-num">03</span>
-        <span class="rank-label">Bilheteria</span>
-      </div>
-      <div class="body-col">
-        <h2 class="film-title">Frozen II</h2>
-        <div class="film-meta">
-          <span>Duração: <b>1h 43min</b></span>
-          <span>Direção: Chris Buck, Jennifer Lee</span>
-          <span>Ano: 2019</span>
-        </div>
-        <p class="synopsis">
-          Elsa ouve um chamado misterioso vindo de uma floresta encantada e parte com Anna,
-          Kristoff e Olaf em busca da origem de seus poderes e do passado de Arendelle.
-        </p>
-        <div class="tags">
-          <span class="tag">Animação</span>
-          <span class="tag">Musical</span>
-          <span class="tag rating">Livre</span>
-        </div>
-        <div class="gross">Bilheteria mundial: US$ 1,453 bilhão</div>
-      </div>
-      <div class="times-col">
-        <div class="times-head">Sessões de hoje</div>
-        <div class="times-grid">
-          <span class="time-chip">12:30</span>
-          <span class="time-chip">14:30</span>
-          <span class="time-chip">16:30</span>
-          <span class="time-chip">19:00</span>
-        </div>
-        <div class="price">Sala 2 &middot; Dublado <b>R$ 28,00</b></div>
-      </div>
-    </article>
+    /** @returns {number} posição no ranking */
+    getRank() { return this.rank; }
 
-  </div>
-</main>
+    /** @returns {string} título do filme */
+    getTitle() { return this.title; }
 
-<footer>
-  Catálogo gerado para fins de apresentação &middot; Cinema Marquise &copy; 2019
-</footer>
+    /** @returns {string} estúdio responsável */
+    getStudio() { return this.studio; }
+
+    /** @returns {string} gênero principal */
+    getGenre() { return this.genre; }
+
+    /** @returns {string} receita formatada, ex: "US$ 2,80 bi" */
+    getFormattedRevenue() {
+      return US$ ${this.revenueBillions.toFixed(2).replace('.', ',')} bi;
+    }
+  }
+
+  /**
+   * Catálogo responsável por armazenar e renderizar a lista de filmes.
+   */
+  class MovieCatalog {
+    constructor(movies) {
+      this.movies = movies;
+    }
+
+    /** @returns {Movie[]} lista de filmes ordenada por posição */
+    getMoviesSorted() {
+      return [...this.movies].sort((a, b) => a.getRank() - b.getRank());
+    }
+
+    /**
+     * Renderiza o catálogo dentro de um elemento HTML.
+     * @param {HTMLElement} container
+     */
+    renderInto(container) {
+      const cardsHtml = this.getMoviesSorted()
+        .map((movie) => this.buildCardHtml(movie))
+        .join('');
+      container.innerHTML = cardsHtml;
+    }
+
+    /**
+     * Constrói o HTML de um único card no estilo "canhoto de ingresso".
+     * @param {Movie} movie
+     * @returns {string}
+     */
+    buildCardHtml(movie) {
+      return `
+        <article class="ticket">
+          <div class="ticket-rank">
+            <span class="num">${String(movie.getRank()).padStart(2, '0')}</span>
+            <span class="label">Bilheteria</span>
+          </div>
+          <div class="perforation"></div>
+          <div class="ticket-body">
+            <h2>${movie.getTitle()}</h2>
+            <div class="meta-row">
+              <span class="tag">${movie.getGenre()}</span>
+              <span>${movie.getStudio()}</span>
+            </div>
+            <div class="revenue">
+              ${movie.getFormattedRevenue()}
+              <small>receita mundial aproximada · 2019</small>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+  }
+
+  /**
+   * Monta a lista de filmes campeões de bilheteria de 2019.
+   * Valores aproximados de receita mundial (fonte: consolidações públicas de bilheteria).
+   * @returns {Movie[]}
+   */
+  function buildMovies2019() {
+    return [
+      new Movie(1, 'Vingadores: Ultimato', 'Marvel Studios', 'Ação/Ficção', 2.80),
+      new Movie(2, 'O Rei Leão', 'Walt Disney Pictures', 'Animação', 1.66),
+      new Movie(3, 'Frozen II', 'Walt Disney Animation', 'Animação', 1.45),
+      new Movie(4, 'Homem-Aranha: Longe de Casa', 'Marvel/Sony', 'Ação/Ficção', 1.13),
+      new Movie(5, 'Capitã Marvel', 'Marvel Studios', 'Ação/Ficção', 1.13),
+      new Movie(6, 'Coringa', 'Warner Bros.', 'Drama/Suspense', 1.07),
+      new Movie(7, 'Star Wars: A Ascensão Skywalker', 'Lucasfilm', 'Ficção Científica', 1.07),
+      new Movie(8, 'Toy Story 4', 'Pixar', 'Animação', 1.07),
+      new Movie(9, 'Aladdin', 'Walt Disney Pictures', 'Aventura/Musical', 1.05),
+      new Movie(10, 'Jumanji: Próxima Fase', 'Sony Pictures', 'Aventura/Comédia', 0.80),
+    ];
+  }
+
+  /** Renderiza a tira de luzes decorativa no topo da página. */
+  function renderMarqueeStrip() {
+    const strip = document.getElementById('marqueeStrip');
+    const bulbCount = 40;
+    strip.innerHTML = Array.from({ length: bulbCount })
+      .map(() => '<span class="bulb"></span>')
+      .join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderMarqueeStrip();
+    const catalog = new MovieCatalog(buildMovies2019());
+    catalog.renderInto(document.getElementById('movieGrid'));
+  });
+</script>
 
 </body>
 </html>
